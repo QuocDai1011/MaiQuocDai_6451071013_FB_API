@@ -1,0 +1,112 @@
+# =========================
+# .NET
+# =========================
+bin/
+obj/
+out/
+publish/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / VS
+.idea/
+.vs/
+
+# =========================
+# VS Code
+# =========================
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+Log/
+Logs/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+appsettings.Development.json
+secrets.json
+
+# =========================
+# NuGet
+# =========================
+*.nupkg
+.nuget/
+packages/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Docker
+# =========================
+docker-data/
+*.tar
+
+# Docker override local
+docker-compose.override.yml
+
+# =========================
+# Test Results
+# =========================
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# =========================
+# Prometheus / Alertmanager runtime data
+# =========================
+prometheus/data/
+alertmanager/data/
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+*.tmp
+
+# =========================
+# Generated files
+# =========================
+Generated/
+wwwroot/uploads/
+
+# =========================
+# EF Core
+# =========================
+Migrations/*.Designer.cs
+
+# =========================
+# Node modules (nếu sau này có frontend)
+# =========================
+node_modules/
+
+# =========================
+# JetBrains
+# =========================
+_ReSharper*/
+*.DotSettings.user
+
+appsettings.Development.json
+
+services/**/appsettings.json

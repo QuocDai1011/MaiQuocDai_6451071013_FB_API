@@ -1,0 +1,6 @@
+@dashboard_api_HostAddress = http://localhost:3000
+
+GET {{dashboard_api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
