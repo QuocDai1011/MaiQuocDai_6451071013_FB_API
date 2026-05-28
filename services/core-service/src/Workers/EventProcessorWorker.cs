@@ -131,7 +131,7 @@ public class EventProcessorWorker : BackgroundService
             rawEvent.EventId, aiResult.Intent, aiResult.Sentiment, aiResult.IsSpam);
 
         // 3. Ra quyết định tự động
-        var action = DecideAction(rawEvent, aiResult);
+        var action = DecideAction(rawEvent, aiResult, spamReason);
 
         // 4. Publish ReplyCommand vào Kafka
         var command = new ReplyCommand
@@ -158,10 +158,15 @@ public class EventProcessorWorker : BackgroundService
         await replyPublisher.PublishAsync(command, ct);
     }
 
-    private string DecideAction(RawEvent evt, AiAnalysisResult analysis)
+    private string DecideAction(RawEvent evt, AiAnalysisResult analysis, string? spamReason)
     {
-        if (analysis.IsSpam && analysis.SpamLevel == "severe")
-            return "hide_comment";
+        if (analysis.IsSpam)
+        {
+            if (spamReason != null && spamReason.Contains("URL"))
+                return "hide_comment";
+            
+            return "block_user";
+        }
         
         if (analysis.Intent == "ask_price" || analysis.Intent == "complaint" || analysis.Intent == "praise")
             return "reply";
@@ -173,8 +178,8 @@ public class EventProcessorWorker : BackgroundService
     {
         return analysis.Intent switch
         {
-            "ask_price" => "Cảm ơn câu hỏi của bạn! Shop đã gửi thông tin giá chi tiết qua inbox.",
-            "complaint" => "Chúng tôi rất xin lỗi vì điều này. Hãy nhắn tin cho shop để được hỗ trợ ngay.",
+            "ask_price" => "Cảm ơn câu hỏi của bạn! Hãy inbox cho shop để shop tư vấn và chốt đơn cho bạn nhé.",
+            "complaint" => "Chúng tôi rất xin lỗi vì trải nghiệm không tốt này. Hãy nhắn tin cho shop để được hỗ trợ ngay.",
             "praise" => "Cảm ơn bạn rất nhiều! Shop sẽ cố gắng tiếp tục phục vụ tốt hơn.",
             _ => null
         };
